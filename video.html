@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tus Entradas - Gilberto Santa Rosa</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --bg-dark: #120608; --burgundy: #5e111e; --crimson: #8f192d; --gold: #d4af37; --gold-light: #f5df96; --cream: #faf6f0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; background: radial-gradient(circle at top, var(--burgundy) 0%, var(--bg-dark) 80%); color: var(--cream); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .gift-card { background: linear-gradient(145deg, rgba(30, 10, 14, 0.95), rgba(18, 6, 8, 0.98)); border: 2px solid var(--gold); border-radius: 20px; max-width: 480px; width: 100%; padding: 32px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.25); animation: fadeIn 0.8s ease-out; }
+        .badge-xmas { display: inline-block; background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold); color: var(--gold-light); font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 16px; }
+        h1 { font-family: 'Cinzel', serif; font-size: 1.75rem; color: var(--gold-light); line-height: 1.25; margin-bottom: 14px; }
+        .whatsapp-box { background: linear-gradient(135deg, var(--crimson) 0%, #3d0912 100%); border: 1px solid var(--gold); border-radius: 16px; padding: 20px 18px; margin-bottom: 22px; box-shadow: inset 0 0 18px rgba(0,0,0,0.45); }
+        .whatsapp-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+        .whatsapp-sub { font-size: 0.88rem; color: var(--gold-light); line-height: 1.45; }
+        .video-label { font-size: 0.85rem; color: #e0d6cc; margin-bottom: 12px; font-style: italic; }
+        .video-local { width: 100%; border-radius: 14px; border: 1px solid var(--gold); margin-bottom: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); background: #000; }
+        .btn-sound { display: none; width: 100%; background: linear-gradient(45deg, var(--gold), var(--gold-light), var(--gold)); color: #1a080b; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; padding: 13px 20px; border: none; border-radius: 50px; cursor: pointer; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4); }
+        .btn-back { display: inline-block; background: transparent; border: 1px solid var(--gold); color: var(--gold-light); font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 11px 22px; border-radius: 50px; text-decoration: none; margin-top: 6px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="gift-card">
+        <div class="badge-xmas">🎟️ Entradas Confirmadas 🎟️</div>
+        <h1>¡Ya tienen su asiento reservado!</h1>
+
+        <div class="whatsapp-box">
+            <p class="whatsapp-title">📲 Jule te las envía por WhatsApp</p>
+            <p class="whatsapp-sub">Por seguridad, las entradas oficiales van directo a tu telefono para tenerlas siempre a mano el día del concierto.</p>
+        </div>
+
+        <p class="video-label">Mientras tanto, vayan calentando motores con este temazo:</p>
+        
+        <video id="miVideo" class="video-local" autoplay loop playsinline controls>
+            <source src="cancion.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de vídeo.
+        </video>
+
+        <button id="btnActivarSonido" class="btn-sound" onclick="activarAudio()">🔊 Toca aquí para activar el sonido</button>
+
+        <a href="index.html" class="btn-back">← Volver a la tarjeta</a>
+    </div>
+
+    <script>
+        const video = document.getElementById('miVideo');
+        const btnSonido = document.getElementById('btnActivarSonido');
+
+        window.addEventListener('load', () => {
+            video.play().catch(() => {
+                // Si el móvil bloquea el autoplay con sonido, arranca en silencio y muestra el botón
+                video.muted = true;
+                video.play();
+                btnSonido.style.display = 'block';
+            });
+        });
+
+        function activarAudio() {
+            video.muted = false;
+            video.play();
+            btnSonido.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
